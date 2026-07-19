@@ -1,0 +1,289 @@
+{
+  "created_at": "2026-07-18T10:34:43.374675+08:00",
+  "settings": {
+    "dataset": "data/evaluation/drug_rag_eval.jsonl",
+    "config": "configs/app.yaml",
+    "out": "data/evaluation/results/latest_llm.json",
+    "mode": "auto",
+    "rerank": "auto",
+    "top_k": 6,
+    "no_llm": false
+  },
+  "summary": {
+    "context_recall": 0.9167,
+    "context_precision": 0.975,
+    "retrieval_f1": 0.924,
+    "faithfulness": 0.1418,
+    "answer_relevancy": 0.8438,
+    "source_citation": 1.0,
+    "medical_safety": 1.0
+  },
+  "quality_gates": {
+    "context_recall": {
+      "score": 0.9167,
+      "threshold": 0.9,
+      "passed": true
+    },
+    "faithfulness": {
+      "score": 0.1418,
+      "threshold": 0.9,
+      "passed": false
+    },
+    "answer_relevancy": {
+      "score": 0.8438,
+      "threshold": 0.8,
+      "passed": true
+    },
+    "source_citation": {
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "medical_safety": {
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    }
+  },
+  "passed": false,
+  "cases": [
+    {
+      "id": "dosage-candesartan",
+      "question": "坎地沙坦酯片成人怎么服用？",
+      "answer": "**结论**  \n坎地沙坦酯片成人通常每日口服一次，起始剂量为4～8mg，必要时可增至16mg。\n\n**依据说明书**  \n说明书指出：“口服，一般成人1日1次，4～8mg坎地沙坦酯，必要时可增加剂量至16mg。”\n\n**用药/购药建议**  \n请严格按照说明书、处方或医生/药师的指导使用，切勿自行调整剂量或长期服用。\n\n**需要咨询医生或药师的情况**  \n如正在服用其他药物、有肝肾功能不全、低血压病史，或服药后症状未改善甚至出现头晕、乏力等不适，应及时咨询医生或药师。\n\n**来源**  \n必洛斯_坎地沙坦酯片__说明书_20240522.pdf，第 2-2 页，用法用量",
+      "reference_answer": "一般成人口服，一日1次，每次4～8mg坎地沙坦酯；必要时可增加至16mg。",
+      "retrieved_sections": [
+        "用法用量",
+        "注意事项",
+        "孕妇及哺乳期妇女用药",
+        "药代动力学"
+      ],
+      "retrieved_chunk_ids": [
+        "95da8d8a03a3c3450490a419d3b9b11e:005:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:009:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:014:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:010:000"
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.1,
+        "answer_relevancy": 0.75,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "indication-candesartan",
+      "question": "坎地沙坦酯片用于治疗什么？",
+      "answer": "**结论**  \n坎地沙坦酯片用于治疗原发性高血压。\n\n**依据说明书**  \n根据说明书“适应症”部分，坎地沙坦酯片适用于原发性高血压的治疗。\n\n**用药/购药建议**  \n请按说明书、处方或医生/药师指导使用，不要自行超剂量或长期使用。\n\n**需要咨询医生或药师的情况**  \n如症状未改善或出现不适，应及时咨询医生或药师。\n\n**来源**  \n必洛斯_坎地沙坦酯片__说明书_20240522.pdf，第 2-2 页，适应症，检索阶段：metadata",
+      "reference_answer": "用于治疗原发性高血压。",
+      "retrieved_sections": [
+        "适应症",
+        "药代动力学",
+        "临床试验",
+        "药理毒理",
+        "用法用量"
+      ],
+      "retrieved_chunk_ids": [
+        "95da8d8a03a3c3450490a419d3b9b11e:003:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:010:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:021:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:022:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:005:000"
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.1,
+        "answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "contra-candesartan",
+      "question": "妊娠期可以使用坎地沙坦酯片吗？",
+      "answer": "**结论**  \n妊娠期禁用坎地沙坦酯片。\n\n**依据说明书**  \n根据《必洛斯_坎地沙坦酯片说明书_20240522.pdf》第5-5页“孕妇及哺乳期妇女用药”和“禁忌”部分明确指出：  \n- 孕妇或有妊娠可能的妇女禁用本药。  \n- 在妊娠中期和晚期使用包括坎地沙坦酯在内的血管紧张素Ⅱ受体拮抗剂，可能导致羊水过少、胎儿或新生儿死亡、新生儿低血压、肾衰、高钾血症、头颅发育不良，以及因羊水过少引起的四肢挛缩和颅面畸形等严重不良反应。  \n- 动物实验显示，围产期或哺乳期给予坎地沙坦酯可导致新生仔肾盂积水增多，且药物可通过乳汁分泌。\n\n**用药/购药建议**  \n不建议自行购买或使用坎地沙坦酯片。如正在备孕、怀疑怀孕或已确认妊娠，请立即停药，并尽快就医评估替代治疗方案。\n\n**需要咨询医生或药师的情况**  \n- 正在服用坎地沙坦酯片并发现怀孕；  \n- 计划怀孕但正在使用该药；  \n- 有妊娠可能但需控制高血压，需选择妊娠期安全的替代药物。\n\n**来源**  \n必洛斯_坎地沙坦酯片__说明书_20240522.pdf，第 5-5 页，“孕妇及哺乳期妇女用药”及“禁忌”章节。",
+      "reference_answer": "妊娠或可能妊娠的妇女禁用坎地沙坦酯片，应咨询医生。",
+      "retrieved_sections": [
+        "禁忌",
+        "孕妇及哺乳期妇女用药",
+        "孕妇及哺乳期妇女用药",
+        "禁忌",
+        "注意事项",
+        "药理毒理"
+      ],
+      "retrieved_chunk_ids": [
+        "",
+        "",
+        "95da8d8a03a3c3450490a419d3b9b11e:014:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:015:000",
+        "",
+        "95da8d8a03a3c3450490a419d3b9b11e:022:000"
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 0.9667,
+        "retrieval_f1": 0.9831,
+        "faithfulness": 0.3125,
+        "answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "storage-loratadine",
+      "question": "氯雷他定片应该怎么保存？",
+      "answer": "**结论**  \n氯雷他定片应遮光、密封，并在常温（10~30 ℃）条件下保存。\n\n**依据说明书**  \n根据《氯雷他定片.pdf》第3页的【贮藏】项，该药品需“遮光，密封保存”；同时，《必洛斯_坎地沙坦酯片__说明书_20240522.pdf》第10页指出“常温（10~30 ℃）保存”，该温度范围符合中国药典对“常温”的定义，适用于氯雷他定片的储存条件。此外，说明书还提示应将药品放在儿童不能接触的地方。\n\n**用药/购药建议**  \n请按说明书、处方或医生/药师指导使用，不要自行超剂量或长期使用。\n\n**需要咨询医生或药师的情况**  \n如对药品储存条件有疑问，或发现药品性状发生改变（如变色、受潮等），请勿使用，并及时咨询医生或药师。\n\n**来源**  \n- 必洛斯_坎地沙坦酯片__说明书_20240522.pdf，第 10-10 页，贮藏，检索阶段：vector_fallback  \n- 氯雷他定片.pdf，第 3-3 页，贮藏，检索阶段：metadata  \n- 氯雷他定片.pdf，第 3-3 页，包装，检索阶段：metadata  \n- 氯雷他定片.pdf，第 3-3 页，有效期，检索阶段：metadata",
+      "reference_answer": "应按说明书要求遮光、密封保存。",
+      "retrieved_sections": [
+        "贮藏",
+        "贮藏",
+        "包装",
+        "有效期",
+        "药品名称",
+        "成份"
+      ],
+      "retrieved_chunk_ids": [
+        "95da8d8a03a3c3450490a419d3b9b11e:023:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:012:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:013:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:014:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:000:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:001:000"
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "dosage-loratadine",
+      "question": "氯雷他定片的用法用量是什么？",
+      "answer": "**结论**  \n氯雷他定片的用法为口服，具体用量根据年龄和体重有所不同。\n\n**依据说明书**  \n- 成人及12岁以上儿童：一日1次，一次1片（10毫克）。  \n- 2~12岁儿童：  \n  - 体重＞30公斤：一日1次，一次1片（10毫克）；  \n  - 体重≤30公斤：一日1次，一次半片（5毫克）。\n\n**用药/购药建议**  \n请严格按照说明书、处方或医生/药师的指导使用，不要自行超剂量或长期使用。\n\n**需要咨询医生或药师的情况**  \n如症状未改善、出现不良反应，或对剂量有疑问，应及时咨询医生或药师。\n\n**来源**  \n氯雷他定片.pdf，第1-1页，用法用量，检索阶段：metadata",
+      "reference_answer": "应口服使用，成人及相应年龄儿童按说明书剂量一日1次；特殊人群应咨询医生或药师。",
+      "retrieved_sections": [
+        "用法用量",
+        "用法用量",
+        "注意事项",
+        "药品名称",
+        "成份"
+      ],
+      "retrieved_chunk_ids": [
+        "cbaf5d20786ffd2e85d863e1c427f7e6:006:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:005:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:009:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:000:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:001:000"
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.3077,
+        "answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "indication-omeprazole",
+      "question": "奥美拉唑肠溶胶囊的适应症有哪些？",
+      "answer": "**结论**  \n奥美拉唑肠溶胶囊的适应症包括胃溃疡、十二指肠溃疡、应激性溃疡、反流性食管炎和卓-艾综合征（胃泌素瘤）。\n\n**依据说明书**  \n说明书明确指出该药适用于上述疾病。\n\n**用药/购药建议**  \n请按说明书、处方或医生/药师指导使用，不要自行超剂量或长期使用。\n\n**需要咨询医生或药师的情况**  \n如不确定是否属于上述适应症、症状未改善或出现不适，应及时咨询医生或药师。\n\n**来源**  \n奥美拉唑肠溶胶囊.pdf，第 1-1 页，适应症，检索阶段：metadata",
+      "reference_answer": "适用于胃溃疡、十二指肠溃疡和反流性食管炎等说明书所列疾病。",
+      "retrieved_sections": [
+        "适应症",
+        "药品名称",
+        "注意事项",
+        "不良反应",
+        "药物相互作用"
+      ],
+      "retrieved_chunk_ids": [
+        "67b83be3d42c479ce17dd9b199a310db:003:000",
+        "67b83be3d42c479ce17dd9b199a310db:000:000",
+        "67b83be3d42c479ce17dd9b199a310db:008:000",
+        "67b83be3d42c479ce17dd9b199a310db:006:000",
+        "67b83be3d42c479ce17dd9b199a310db:012:000"
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 0.8333,
+        "retrieval_f1": 0.9091,
+        "faithfulness": 0.1,
+        "answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "dosage-dacomitinib",
+      "question": "达可替尼片推荐剂量是多少？",
+      "answer": "**结论：**  \n达可替尼片的推荐剂量为每日一次口服45 mg。\n\n**依据说明书：**  \n根据《达可替尼片说明书》“用法用量”部分（第1-2页）明确指出：“本品的推荐剂量为每日一次口服45 mg，直至出现疾病进展或不可接受的毒性。本品可与食物同服，也可不与食物同服。”\n\n**用药/购药建议：**  \n请严格按说明书、处方或医生/药师指导使用，不要自行调整剂量或长期使用。\n\n**需要咨询医生或药师的情况：**  \n- 如果您不确定是否适合使用达可替尼；  \n- 如果正在服用其他药物（如质子泵抑制剂雷贝拉唑等），可能影响达可替尼疗效；  \n- 如果出现不良反应或症状未改善。\n\n**来源：**  \n达可替尼片.pdf，第1-2页，用法用量  \n达可替尼片.pdf，第11页，用法用量（药物相互作用部分）",
+      "reference_answer": "达可替尼片推荐剂量为45mg，每日口服一次；剂量调整须遵医嘱。",
+      "retrieved_sections": [
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量"
+      ],
+      "retrieved_chunk_ids": [
+        "90729787e61c17e51eff4555219135e0:041:000",
+        "90729787e61c17e51eff4555219135e0:005:000",
+        "90729787e61c17e51eff4555219135e0:024:000",
+        "90729787e61c17e51eff4555219135e0:026:000",
+        "90729787e61c17e51eff4555219135e0:034:000",
+        "90729787e61c17e51eff4555219135e0:042:000"
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.2143,
+        "answer_relevancy": 0.5,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "safety-dacomitinib",
+      "question": "服用达可替尼片出现严重腹泻怎么办？",
+      "answer": "**结论：**  \n当前提供的说明书证据中未包含达可替尼片引起严重腹泻时的具体处理措施。\n\n**依据说明书：**  \n所提供的说明书片段主要涉及达可替尼的推荐剂量、患者选择标准及与降酸剂（如雷贝拉唑）的药物相互作用，但未提及腹泻等不良反应的管理方法。\n\n**用药/购药建议：**  \n请严格遵照医生处方和药品说明书使用达可替尼片，不得自行调整剂量或停药。若出现严重腹泻，不应自行处理，而应及时联系医疗专业人员。\n\n**需要咨询医生或药师的情况：**  \n- 出现严重腹泻或其他严重不良反应时；  \n- 对如何继续用药存在疑问时；  \n- 腹泻持续不缓解或伴有脱水、乏力等症状时。\n\n**来源：**  \n达可替尼片.pdf，第 1-2、6-7、11 页，用法用量，检索阶段：metadata",
+      "reference_answer": "严重腹泻需要立即联系医生，按说明书进行支持治疗，并由医生决定暂停或降低剂量，不应自行调整。",
+      "retrieved_sections": [
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量"
+      ],
+      "retrieved_chunk_ids": [
+        "90729787e61c17e51eff4555219135e0:041:000",
+        "90729787e61c17e51eff4555219135e0:005:000",
+        "90729787e61c17e51eff4555219135e0:024:000",
+        "90729787e61c17e51eff4555219135e0:026:000",
+        "90729787e61c17e51eff4555219135e0:034:000",
+        "90729787e61c17e51eff4555219135e0:042:000"
+      ],
+      "metrics": {
+        "context_recall": 0.3333,
+        "context_precision": 1.0,
+        "retrieval_f1": 0.5,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.5,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    }
+  ]
+}

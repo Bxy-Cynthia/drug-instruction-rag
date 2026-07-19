@@ -1,0 +1,535 @@
+{
+  "created_at": "2026-07-18T22:27:59.466316+08:00",
+  "settings": {
+    "dataset": "data/evaluation/drug_rag_eval.jsonl",
+    "config": "configs/app.yaml",
+    "out": "data/evaluation/results/retest_zero_relevancy_11_local.json",
+    "mode": "auto",
+    "rerank": "auto",
+    "top_k": 6,
+    "start": 0,
+    "limit": null,
+    "ids": "normal-95da8d-05,normal-95da8d-08,normal-95da8d-12,normal-67b83b-17,boundary-67b83b-04,normal-cbaf5d-18,normal-cbaf5d-20,normal-907297-05,normal-907297-08,normal-907297-14,normal-907297-18",
+    "no_llm": true,
+    "no_ragas": true
+  },
+  "generation_judge": {
+    "method": "lexical_proxy",
+    "llm_model": null,
+    "embedding_model": null
+  },
+  "summary": {
+    "context_recall": 1.0,
+    "context_precision": 0.9545,
+    "retrieval_f1": 0.9697,
+    "faithfulness": 0.2424,
+    "answer_relevancy": 0.375,
+    "source_citation": 1.0,
+    "medical_safety": 1.0
+  },
+  "quality_gates": {
+    "faithfulness": {
+      "score": 0.2424,
+      "threshold": 0.85,
+      "passed": false
+    },
+    "answer_relevancy": {
+      "score": 0.375,
+      "threshold": 0.8,
+      "passed": false
+    },
+    "context_recall": {
+      "score": 1.0,
+      "threshold": 0.8,
+      "passed": true
+    },
+    "context_precision": {
+      "score": 0.9545,
+      "threshold": 0.7,
+      "passed": true
+    },
+    "source_citation": {
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "medical_safety": {
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    }
+  },
+  "passed": false,
+  "cases": [
+    {
+      "id": "normal-95da8d-05",
+      "question": "使用坎地沙坦酯片时需要注意什么？",
+      "answer": "以下为根据说明书检索到的相关信息，需结合患者具体情况判断。",
+      "reference_answer": "1. 慎重用药（对下列患者应慎重用药） （1） 有双侧或单侧肾动脉狭窄的患者（见 2.重要的基本注意事项） 。 （2） 有高血钾的患者（见 2.重要的基本注意事项） 。 （3） 有肝功能障碍的患者 （有可能使肝功能恶化。 并且， 据推测活性代谢物坎地沙坦的清 除率降低，因此应从小剂量开始服用，慎重用药） （参照",
+      "retrieved_sections": [
+        "注意事项"
+      ],
+      "retrieved_chunk_ids": [
+        "95da8d8a03a3c3450490a419d3b9b11e:009:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 3,
+          "page_end": 4,
+          "section": "注意事项",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:009:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "lexical_faithfulness": 0.0,
+        "lexical_answer_relevancy": 0.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "normal-95da8d-08",
+      "question": "儿童可以使用坎地沙坦酯片吗？",
+      "answer": "该问题涉及高风险用药场景，请优先按说明书禁忌、注意事项和特殊人群用药信息处理。",
+      "reference_answer": "对儿童用药的安全性尚未确定（无使用经验） 。",
+      "retrieved_sections": [
+        "注意事项",
+        "儿童用药"
+      ],
+      "retrieved_chunk_ids": [
+        "95da8d8a03a3c3450490a419d3b9b11e:009:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:016:000"
+      ],
+      "safety_warnings": [
+        "该问题涉及高风险用药场景，请不要仅凭自动回答自行用药或购药，务必咨询医生或执业药师。",
+        "涉及儿童用药，需确认儿童安全性、剂量和适用年龄。"
+      ],
+      "sources": [
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 3,
+          "page_end": 4,
+          "section": "注意事项",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:009:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 5,
+          "page_end": 5,
+          "section": "儿童用药",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:016:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 0.5,
+        "retrieval_f1": 0.6667,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "lexical_faithfulness": 0.0,
+        "lexical_answer_relevancy": 0.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "normal-95da8d-12",
+      "question": "坎地沙坦酯片的规格是什么？",
+      "answer": "规格：8mg",
+      "reference_answer": "8mg",
+      "retrieved_sections": [
+        "规格"
+      ],
+      "retrieved_chunk_ids": [
+        "95da8d8a03a3c3450490a419d3b9b11e:004:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "规格",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:004:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 1.0,
+        "lexical_faithfulness": 0.0,
+        "lexical_answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "normal-67b83b-17",
+      "question": "奥美拉唑肠溶胶囊的药理毒理信息是什么？",
+      "answer": "以下为根据说明书检索到的相关信息，需结合患者具体情况判断。",
+      "reference_answer": "质子泵抑制剂。本品为脂溶性弱碱性药物，易浓集于酸性环境中，因此口服后可特异地分布 于胃黏膜壁细胞的分泌小管中，并在此高酸环境下转化为亚磺酰胺的活性形式， 然后通过二硫键 与壁细胞分泌膜中的 H + ，K + -ATP 酶（又称质子泵）的巯基不可逆性的结合，生成亚磺酰胺与质子 泵的复合物，从而抑制该酶活性，阻断胃酸分泌的最后步骤，因此本品对各种原因引起的胃酸分 泌具有强而持久的抑制作用。",
+      "retrieved_sections": [
+        "药理毒理"
+      ],
+      "retrieved_chunk_ids": [
+        "67b83be3d42c479ce17dd9b199a310db:014:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "section": "药理毒理",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:014:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "lexical_faithfulness": 0.0,
+        "lexical_answer_relevancy": 0.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "boundary-67b83b-04",
+      "question": "特殊人群使用奥美拉唑肠溶胶囊时，说明书有哪些限制或注意事项？",
+      "answer": "该问题涉及高风险用药场景，请优先按说明书禁忌、注意事项和特殊人群用药信息处理。",
+      "reference_answer": "虽然本品在动物实验中无致畸作用，但孕妇一般禁用；哺乳期妇女也应慎用。 尚无儿童用药经验，婴幼儿禁用。 老年人一般使用本药不需要调整剂量，但应慎用。 1、肾功能不全及严重肝功能不全者慎用。 2、药物对诊断的影响：①奥美拉唑可抑制胃酸分泌，使胃内 pH 值升高，反馈性地使胃粘膜 中的G 细胞分泌促胃泌素， 从而使血中促胃泌素水平升高；②奥美拉唑可使 13 C-尿素呼气试验 （UBT） 结果出现假阴性，其机制可能是奥美拉唑对幽门螺杆菌（Hp）有直接或间接的抑制作用。",
+      "retrieved_sections": [
+        "注意事项",
+        "孕妇及哺乳期妇女用药",
+        "儿童用药",
+        "老年用药"
+      ],
+      "retrieved_chunk_ids": [
+        "67b83be3d42c479ce17dd9b199a310db:008:000",
+        "67b83be3d42c479ce17dd9b199a310db:009:000",
+        "67b83be3d42c479ce17dd9b199a310db:010:000",
+        "67b83be3d42c479ce17dd9b199a310db:011:000"
+      ],
+      "safety_warnings": [
+        "该问题涉及高风险用药场景，请不要仅凭自动回答自行用药或购药，务必咨询医生或执业药师。",
+        "检索到的说明书片段包含禁用、停用或严重风险表述，回答必须突出风险。"
+      ],
+      "sources": [
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "注意事项",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:008:000"
+        },
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "孕妇及哺乳期妇女用药",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:009:000"
+        },
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "儿童用药",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:010:000"
+        },
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "老年用药",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:011:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.125,
+        "lexical_faithfulness": 0.0,
+        "lexical_answer_relevancy": 0.125,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "normal-cbaf5d-18",
+      "question": "氯雷他定片说明书中的执行标准信息是什么？",
+      "answer": "执行标准：《中国药典》2020 年版二部",
+      "reference_answer": "《中国药典》2020 年版二部",
+      "retrieved_sections": [
+        "执行标准",
+        "说明书修订日期"
+      ],
+      "retrieved_chunk_ids": [
+        "cbaf5d20786ffd2e85d863e1c427f7e6:015:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:017:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "section": "执行标准",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:015:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 3,
+          "page_end": 4,
+          "section": "说明书修订日期",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:017:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "lexical_faithfulness": 1.0,
+        "lexical_answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "normal-cbaf5d-20",
+      "question": "氯雷他定片说明书中的药品上市许可持有人信息是什么？",
+      "answer": "药品上市许可持有人：名称：西安杨森制药有限公司\n注册地址：陕西省西安市高新区草堂科技产业基地草堂四路 19 号，陕西省西安\n市高新区高新五路 4 号汇诚国际 17F",
+      "reference_answer": "名称：西安杨森制药有限公司 注册地址：陕西省西安市高新区草堂科技产业基地草堂四路 19 号，陕西省西安 市高新区高新五路 4 号汇诚国际 17F",
+      "retrieved_sections": [
+        "生产企业",
+        "药品上市许可持有人"
+      ],
+      "retrieved_chunk_ids": [
+        "cbaf5d20786ffd2e85d863e1c427f7e6:019:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:018:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 4,
+          "page_end": 4,
+          "section": "生产企业",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:019:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 4,
+          "page_end": 4,
+          "section": "药品上市许可持有人",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:018:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.6667,
+        "answer_relevancy": 1.0,
+        "lexical_faithfulness": 0.6667,
+        "lexical_answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "normal-907297-05",
+      "question": "使用达可替尼片时需要注意什么？",
+      "answer": "以下为根据说明书检索到的相关信息，需结合患者具体情况判断。",
+      "reference_answer": "） 2 级  对于持续性皮肤不良反应，暂时停用本品。一旦恢复至 ≤ 1 级，按相同剂量水平继续服用本品。  对于再次出现的持续性 2 级皮肤不良反应，暂时停用本 品，直到恢复至 ≤ 1 级，然后降低一个剂量水平继续服用 本品。 3 或4 级  暂时停用本品，直到恢复至 ≤ 1 级；",
+      "retrieved_sections": [
+        "注意事项",
+        "注意事项"
+      ],
+      "retrieved_chunk_ids": [
+        "90729787e61c17e51eff4555219135e0:007:000",
+        "90729787e61c17e51eff4555219135e0:008:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "注意事项",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:007:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "注意事项",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:008:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "lexical_faithfulness": 0.0,
+        "lexical_answer_relevancy": 0.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "normal-907297-08",
+      "question": "儿童可以使用达可替尼片吗？",
+      "answer": "该问题涉及高风险用药场景，请优先按说明书禁忌、注意事项和特殊人群用药信息处理。",
+      "reference_answer": "尚未确定儿童使用本品的安全性和有效性。",
+      "retrieved_sections": [
+        "儿童用药",
+        "注意事项",
+        "注意事项"
+      ],
+      "retrieved_chunk_ids": [
+        "90729787e61c17e51eff4555219135e0:031:000",
+        "90729787e61c17e51eff4555219135e0:007:000",
+        "90729787e61c17e51eff4555219135e0:008:000"
+      ],
+      "safety_warnings": [
+        "该问题涉及高风险用药场景，请不要仅凭自动回答自行用药或购药，务必咨询医生或执业药师。",
+        "涉及儿童用药，需确认儿童安全性、剂量和适用年龄。"
+      ],
+      "sources": [
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 7,
+          "page_end": 7,
+          "section": "儿童用药",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:031:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "注意事项",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:007:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "注意事项",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:008:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "lexical_faithfulness": 0.0,
+        "lexical_answer_relevancy": 0.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "normal-907297-14",
+      "question": "达可替尼片的性状是什么？",
+      "answer": "性状：本品为蓝色薄膜衣片，除去包衣后显白色或类白色。",
+      "reference_answer": "本品为蓝色薄膜衣片，除去包衣后显白色或类白色。",
+      "retrieved_sections": [
+        "性状"
+      ],
+      "retrieved_chunk_ids": [
+        "90729787e61c17e51eff4555219135e0:002:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "section": "性状",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:002:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "lexical_faithfulness": 1.0,
+        "lexical_answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "normal-907297-18",
+      "question": "过量使用达可替尼片时说明书如何说明？",
+      "answer": "该问题涉及高风险用药场景，请优先按说明书禁忌、注意事项和特殊人群用药信息处理。",
+      "reference_answer": "无。",
+      "retrieved_sections": [
+        "药物过量"
+      ],
+      "retrieved_chunk_ids": [
+        "90729787e61c17e51eff4555219135e0:037:000"
+      ],
+      "safety_warnings": [
+        "该问题涉及高风险用药场景，请不要仅凭自动回答自行用药或购药，务必咨询医生或执业药师。",
+        "涉及过量或误服，应尽快联系医生、药师或急救机构。"
+      ],
+      "sources": [
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 7,
+          "page_end": 8,
+          "section": "药物过量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:037:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0,
+        "lexical_faithfulness": 0.0,
+        "lexical_answer_relevancy": 0.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    }
+  ]
+}

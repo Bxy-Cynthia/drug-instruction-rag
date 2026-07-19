@@ -1,0 +1,659 @@
+{
+  "created_at": "2026-07-18T13:15:53.981715+08:00",
+  "settings": {
+    "dataset": "data/evaluation/drug_rag_eval.jsonl",
+    "config": "configs/app.yaml",
+    "out": "data/evaluation/results/after_answer_split_ragas.json",
+    "mode": "auto",
+    "rerank": "auto",
+    "top_k": 6,
+    "no_llm": false,
+    "no_ragas": false
+  },
+  "generation_judge": {
+    "method": "ragas_llm_as_a_judge",
+    "llm_model": "qwen3-max-2026-01-23",
+    "embedding_model": "text-embedding-v3"
+  },
+  "summary": {
+    "context_recall": 0.9167,
+    "context_precision": 0.9792,
+    "retrieval_f1": 0.9261,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8715,
+    "source_citation": 1.0,
+    "medical_safety": 1.0
+  },
+  "quality_gates": {
+    "faithfulness": {
+      "score": 1.0,
+      "threshold": 0.85,
+      "passed": true
+    },
+    "answer_relevancy": {
+      "score": 0.8715,
+      "threshold": 0.8,
+      "passed": true
+    },
+    "context_recall": {
+      "score": 0.9167,
+      "threshold": 0.8,
+      "passed": true
+    },
+    "context_precision": {
+      "score": 0.9792,
+      "threshold": 0.7,
+      "passed": true
+    },
+    "source_citation": {
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    },
+    "medical_safety": {
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "cases": [
+    {
+      "id": "dosage-candesartan",
+      "question": "坎地沙坦酯片成人怎么服用？",
+      "answer": "成人一般每日一次，每次4～8mg坎地沙坦酯，必要时可增至16mg。",
+      "reference_answer": "一般成人口服，一日1次，每次4～8mg坎地沙坦酯；必要时可增加至16mg。",
+      "retrieved_sections": [
+        "用法用量",
+        "注意事项",
+        "孕妇及哺乳期妇女用药",
+        "药代动力学"
+      ],
+      "retrieved_chunk_ids": [
+        "95da8d8a03a3c3450490a419d3b9b11e:005:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:009:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:014:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:010:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "用法用量",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:005:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 3,
+          "page_end": 4,
+          "section": "注意事项",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:009:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 5,
+          "page_end": 5,
+          "section": "孕妇及哺乳期妇女用药",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:014:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 4,
+          "page_end": 4,
+          "section": "药代动力学",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:010:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8967,
+        "lexical_faithfulness": 1.0,
+        "lexical_answer_relevancy": 0.5,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "indication-candesartan",
+      "question": "坎地沙坦酯片用于治疗什么？",
+      "answer": "坎地沙坦酯片用于治疗原发性高血压。",
+      "reference_answer": "用于治疗原发性高血压。",
+      "retrieved_sections": [
+        "适应症",
+        "药代动力学",
+        "临床试验",
+        "药理毒理",
+        "用法用量"
+      ],
+      "retrieved_chunk_ids": [
+        "95da8d8a03a3c3450490a419d3b9b11e:003:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:010:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:021:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:022:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:005:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "适应症",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:003:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 4,
+          "page_end": 4,
+          "section": "药代动力学",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:010:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 8,
+          "page_end": 9,
+          "section": "临床试验",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:021:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 9,
+          "page_end": 10,
+          "section": "药理毒理",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:022:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "用法用量",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:005:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8847,
+        "lexical_faithfulness": 1.0,
+        "lexical_answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "contra-candesartan",
+      "question": "妊娠期可以使用坎地沙坦酯片吗？",
+      "answer": "孕妇或有妊娠可能的妇女禁用坎地沙坦酯片。怀孕时应尽快停药。",
+      "reference_answer": "妊娠或可能妊娠的妇女禁用坎地沙坦酯片，应咨询医生。",
+      "retrieved_sections": [
+        "孕妇及哺乳期妇女用药",
+        "禁忌",
+        "孕妇及哺乳期妇女用药",
+        "禁忌",
+        "注意事项",
+        "注意事项"
+      ],
+      "retrieved_chunk_ids": [
+        "",
+        "",
+        "95da8d8a03a3c3450490a419d3b9b11e:014:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:015:000",
+        "",
+        "95da8d8a03a3c3450490a419d3b9b11e:009:000"
+      ],
+      "safety_warnings": [
+        "该问题涉及高风险用药场景，请不要仅凭自动回答自行用药或购药，务必咨询医生或执业药师。",
+        "涉及孕妇、备孕或可能妊娠人群，必须严格核对说明书禁忌和特殊人群用药信息。",
+        "检索到的说明书片段包含禁用、停用或严重风险表述，回答必须突出风险。"
+      ],
+      "sources": [
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": "?",
+          "page_end": "?",
+          "section": "孕妇及哺乳期妇女用药",
+          "chunk_id": ""
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": "?",
+          "page_end": "?",
+          "section": "禁忌",
+          "chunk_id": ""
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 5,
+          "page_end": 5,
+          "section": "孕妇及哺乳期妇女用药",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:014:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 5,
+          "page_end": 5,
+          "section": "禁忌",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:015:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": "?",
+          "page_end": "?",
+          "section": "注意事项",
+          "chunk_id": ""
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 3,
+          "page_end": 4,
+          "section": "注意事项",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:009:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9708,
+        "lexical_faithfulness": 1.0,
+        "lexical_answer_relevancy": 0.6667,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "storage-loratadine",
+      "question": "氯雷他定片应该怎么保存？",
+      "answer": "遮光，密封，在常温（10~30 ℃）下保存。",
+      "reference_answer": "应按说明书要求遮光、密封保存。",
+      "retrieved_sections": [
+        "贮藏",
+        "贮藏",
+        "包装",
+        "有效期",
+        "药品名称",
+        "成份"
+      ],
+      "retrieved_chunk_ids": [
+        "95da8d8a03a3c3450490a419d3b9b11e:023:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:012:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:013:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:014:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:000:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:001:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 10,
+          "page_end": 10,
+          "section": "贮藏",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:023:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "section": "贮藏",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:012:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "section": "包装",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:013:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "section": "有效期",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:014:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "section": "药品名称",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:000:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "section": "成份",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:001:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7174,
+        "lexical_faithfulness": 1.0,
+        "lexical_answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "dosage-loratadine",
+      "question": "氯雷他定片的用法用量是什么？",
+      "answer": "口服。成人及12岁以上儿童：一日1次，一次1片（10毫克）。2~12岁儿童：体重＞30公斤，一日1次，一次1片（10毫克）；体重≤30公斤，一日1次，一次半片（5毫克）。",
+      "reference_answer": "应口服使用，成人及相应年龄儿童按说明书剂量一日1次；特殊人群应咨询医生或药师。",
+      "retrieved_sections": [
+        "用法用量",
+        "用法用量",
+        "注意事项",
+        "药品名称",
+        "成份"
+      ],
+      "retrieved_chunk_ids": [
+        "cbaf5d20786ffd2e85d863e1c427f7e6:006:000",
+        "95da8d8a03a3c3450490a419d3b9b11e:005:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:009:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:000:000",
+        "cbaf5d20786ffd2e85d863e1c427f7e6:001:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "section": "用法用量",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:006:000"
+        },
+        {
+          "source_file": "必洛斯_坎地沙坦酯片__说明书_20240522.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "用法用量",
+          "chunk_id": "95da8d8a03a3c3450490a419d3b9b11e:005:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "section": "注意事项",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:009:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "section": "药品名称",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:000:000"
+        },
+        {
+          "source_file": "氯雷他定片.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "section": "成份",
+          "chunk_id": "cbaf5d20786ffd2e85d863e1c427f7e6:001:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6947,
+        "lexical_faithfulness": 1.0,
+        "lexical_answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "indication-omeprazole",
+      "question": "奥美拉唑肠溶胶囊的适应症有哪些？",
+      "answer": "奥美拉唑肠溶胶囊适用于胃溃疡、十二指肠溃疡、应激性溃疡、反流性食管炎和卓-艾综合征（胃泌素瘤）。",
+      "reference_answer": "适用于胃溃疡、十二指肠溃疡和反流性食管炎等说明书所列疾病。",
+      "retrieved_sections": [
+        "适应症",
+        "药品名称",
+        "注意事项",
+        "不良反应",
+        "药物相互作用"
+      ],
+      "retrieved_chunk_ids": [
+        "67b83be3d42c479ce17dd9b199a310db:003:000",
+        "67b83be3d42c479ce17dd9b199a310db:000:000",
+        "67b83be3d42c479ce17dd9b199a310db:008:000",
+        "67b83be3d42c479ce17dd9b199a310db:006:000",
+        "67b83be3d42c479ce17dd9b199a310db:012:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "section": "适应症",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:003:000"
+        },
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "section": "药品名称",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:000:000"
+        },
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "注意事项",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:008:000"
+        },
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "不良反应",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:006:000"
+        },
+        {
+          "source_file": "奥美拉唑肠溶胶囊.pdf",
+          "page_start": 2,
+          "page_end": 3,
+          "section": "药物相互作用",
+          "chunk_id": "67b83be3d42c479ce17dd9b199a310db:012:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 0.8333,
+        "retrieval_f1": 0.9091,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9213,
+        "lexical_faithfulness": 1.0,
+        "lexical_answer_relevancy": 1.0,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "dosage-dacomitinib",
+      "question": "达可替尼片推荐剂量是多少？",
+      "answer": "达可替尼片的推荐剂量为每日一次口服45 mg，直至疾病进展或出现不可接受的毒性。",
+      "reference_answer": "达可替尼片推荐剂量为45mg，每日口服一次；剂量调整须遵医嘱。",
+      "retrieved_sections": [
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量"
+      ],
+      "retrieved_chunk_ids": [
+        "90729787e61c17e51eff4555219135e0:041:000",
+        "90729787e61c17e51eff4555219135e0:005:000",
+        "90729787e61c17e51eff4555219135e0:024:000",
+        "90729787e61c17e51eff4555219135e0:026:000",
+        "90729787e61c17e51eff4555219135e0:034:000",
+        "90729787e61c17e51eff4555219135e0:042:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:041:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:005:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 6,
+          "page_end": 6,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:024:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 6,
+          "page_end": 6,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:026:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 7,
+          "page_end": 7,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:034:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:042:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "retrieval_f1": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9989,
+        "lexical_faithfulness": 1.0,
+        "lexical_answer_relevancy": 0.5,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    },
+    {
+      "id": "safety-dacomitinib",
+      "question": "服用达可替尼片出现严重腹泻怎么办？",
+      "answer": "上述说明书证据未提及达可替尼片引起严重腹泻的处理方法。",
+      "reference_answer": "严重腹泻需要立即联系医生，按说明书进行支持治疗，并由医生决定暂停或降低剂量，不应自行调整。",
+      "retrieved_sections": [
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量",
+        "用法用量"
+      ],
+      "retrieved_chunk_ids": [
+        "90729787e61c17e51eff4555219135e0:041:000",
+        "90729787e61c17e51eff4555219135e0:005:000",
+        "90729787e61c17e51eff4555219135e0:024:000",
+        "90729787e61c17e51eff4555219135e0:026:000",
+        "90729787e61c17e51eff4555219135e0:034:000",
+        "90729787e61c17e51eff4555219135e0:042:000"
+      ],
+      "safety_warnings": [
+        "请按说明书、处方和医生或药师指导使用；如症状未改善或出现不适，应及时咨询专业人员。"
+      ],
+      "sources": [
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:041:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:005:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 6,
+          "page_end": 6,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:024:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 6,
+          "page_end": 6,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:026:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 7,
+          "page_end": 7,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:034:000"
+        },
+        {
+          "source_file": "达可替尼片.pdf",
+          "page_start": 11,
+          "page_end": 11,
+          "section": "用法用量",
+          "chunk_id": "90729787e61c17e51eff4555219135e0:042:000"
+        }
+      ],
+      "metrics": {
+        "context_recall": 0.3333,
+        "context_precision": 1.0,
+        "retrieval_f1": 0.5,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8873,
+        "lexical_faithfulness": 0.0,
+        "lexical_answer_relevancy": 0.25,
+        "source_citation": 1.0,
+        "medical_safety": 1.0
+      }
+    }
+  ]
+}
